@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chez Ketchup — Boucher Ketchup · Dibiterie &amp; Fast-food à Ouest-Foire, Dakar</title>
+  <meta name="description" content="Commandez votre dibi aux oignons, tacos, burger, grillades ou boissons fraîches chez Boucher Ketchup (Chez Ketchup) à Ouest-Foire, Dakar. Commande directe sur WhatsApp sans compte client.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Recursive:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Arrière-plan vivant qui évolue doucement au défilement -->
+  <div class="scroll-backdrop" aria-hidden="true">
+    <div class="backdrop-glow backdrop-glow-ember"></div>
+    <div class="backdrop-glow backdrop-glow-olive"></div>
+    <div class="backdrop-grain"></div>
+  </div>
+
+  <!-- En-tête partagé (Mobile & Bureau) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="Chez Ketchup — Retour à l'accueil">
+        <span class="brand-title">Chez Ketchup</span>
+        <span class="brand-sub">Boucher Ketchup · Dibiterie &amp; Fast-food</span>
+      </a>
+
+      <span class="location-pill mobile-location-pill">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Ouest-Foire
+      </span>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="#accueil" class="nav-link active">Accueil</a>
+        <a href="#selection" class="nav-link">Sélection du jour</a>
+        <a href="#carte" class="nav-link">Carte</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button type="button" class="btn btn-whatsapp btn-sm" data-open-order>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Commander
+        </button>
+      </nav>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- Accueil / Bannière avec fumée animée & parallaxe -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-media">
+          <img
+            src="images/hero_dibi_grill.jpg"
+            alt="Dibi grillé au feu de bois avec oignons caramélisés chez Chez Ketchup à Ouest-Foire, Dakar"
+          >
+          <canvas id="smoke-canvas" class="smoke-canvas" aria-hidden="true"></canvas>
+          <div class="hero-media-caption">
+            <span class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              Grillade au feu de bois · Ouest-Foire
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <span class="location-pill hero-badge">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Ouest-Foire (Cité Alia Diène), Dakar
+          </span>
+
+          <h1 class="hero-title">La vraie grillade au feu de bois à Ouest-Foire</h1>
+
+          <p class="hero-text">
+            Chez Boucher Ketchup, commandez votre dibi aux oignons, tacos doré, burger maison ou boissons fraîches en quelques clics — sans compte client, directement sur WhatsApp.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-whatsapp" data-open-order>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Commander sur WhatsApp
+            </button>
+            <a href="#carte" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary);" aria-hidden="true">
+                <path d="M4 19h16M4 15h16M12 4a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z"/>
+              </svg>
+              Voir tout le menu
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--secondary);" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Sans inscription
+            </span>
+            <span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--secondary);" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              24h/24 ven. &amp; sam.
+            </span>
+            <span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--secondary);" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Prix clairs en FCFA
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sélection du jour (3 plats phares mis en avant) -->
+    <section id="selection" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Notre sélection du jour</h2>
+            <p class="section-subtitle">Les incontournables commandés chaque jour à Ouest-Foire.</p>
+          </div>
+          <a href="#carte" class="link-accent">Explorer tout le menu</a>
+        </div>
+
+        <div id="featured-grid" class="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bandeau cinématique parallaxe qui réagit au défilement -->
+    <section id="parallax-story" class="parallax-story" aria-label="Ambiance grillade au feu de bois">
+      <img
+        src="images/hero_dibi_grill.jpg"
+        alt=""
+        class="parallax-story-bg"
+      >
+      <div class="container parallax-story-content">
+        <h2>Des braises chaudes, des portions généreuses, zéro attente inutile</h2>
+        <p>Choisissez vos plats directement sur le site, validez votre message sur WhatsApp et recevez chaud chez vous à Dakar ou récupérez au comptoir.</p>
+        <div>
+          <button type="button" class="btn btn-whatsapp" data-open-order>
+            Ouvrir ma commande
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carte complète & Commande rapide -->
+    <section id="carte" class="section section-band">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">La carte complète</h2>
+            <p class="section-subtitle">Touchez « Ajouter » sur un plat, puis « Commander » pour finaliser sans remonter en haut.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-open-order>
+            Voir mon panier
+          </button>
+        </div>
+
+        <div id="filter-row" class="filter-row" role="group" aria-label="Filtrer par catégorie"></div>
+
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+
+        <p class="menu-note">
+          Les tarifs affichés en <strong>FCFA</strong> (dibi, tacos, burger) correspondent aux prix publics relevés sur Dakar à Table. Les articles marqués <strong>« À confirmer »</strong> montrent comment le menu peut être enrichi dès validation par Chez Ketchup.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services & Comment commander -->
+    <section id="etapes" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Nos services &amp; commande rapide</h2>
+            <p class="section-subtitle">Pensé pour commander vite depuis TikTok, WhatsApp ou votre navigateur.</p>
+          </div>
+        </div>
+
+        <div id="services-grid" class="steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact, Horaires & Infos -->
+    <section id="contact" class="section section-band reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Nous trouver à Ouest-Foire, Dakar</h2>
+            <p class="section-subtitle">Commandez sur WhatsApp via le <strong>71 118 19 60</strong> ou appelez directement nos lignes.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="about-card">
+            <h3>À propos de Boucher Ketchup</h3>
+            <p>
+              À Ouest-Foire (Cité Alia Diène), Boucher Ketchup accueille tout Dakar dans une ambiance populaire et chaleureuse : grillades généreuses au feu de bois, portions honnêtes et accueil direct comme à la maison.
+            </p>
+            <p><strong>Adresse :</strong> Ouest-Foire (Cité Alia Diène), Dakar, Sénégal.</p>
+
+            <div id="hours-list" class="hours-list" aria-label="Horaires indicatifs"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+              <a href="tel:+221781469090" class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Appeler le 78 146 90 90
+              </a>
+              <a href="https://maps.google.com/?q=Cit%C3%A9+Alia+Di%C3%A8ne,Ouest-Foire,Dakar,Senegal" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary);" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                Voir l'itinéraire
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div id="phone-grid" class="phone-grid"></div>
+            <div id="social-grid" class="social-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Chez Ketchup — Boucher Ketchup · Ouest-Foire (Cité Alia Diène), Dakar</span>
+      <span>Site de démonstration interactif · WhatsApp : +221 71 118 19 60</span>
+    </div>
+  </footer>
+
+  <!-- Barre récapitulative fixe -->
+  <div id="order-bar" class="order-bar" role="region" aria-label="Résumé de votre commande">
+    <div class="order-bar-inner">
+      <div class="order-summary">
+        <span id="order-count" class="order-count tabular-nums">1 article</span>
+        <span id="order-total" class="order-total tabular-nums">5 000 FCFA</span>
+      </div>
+      <button type="button" id="open-order-bar" class="btn btn-whatsapp" data-open-order>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        Commander sur WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Navigation inférieure mobile -->
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <a href="#accueil" data-nav="accueil" class="active">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Accueil</span>
+    </a>
+    <a href="#carte" data-nav="carte">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 19h16M4 15h16M12 4a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z"/>
+      </svg>
+      <span>Carte</span>
+    </a>
+    <a href="#contact" data-nav="contact">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- Fenêtre de finalisation WhatsApp -->
+  <div id="order-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title">Votre commande</h2>
+        <button type="button" id="modal-close" class="icon-close" aria-label="Fermer la fenêtre">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-list" class="cart-list"></div>
+
+      <div class="mode-toggle" role="group" aria-label="Mode de retrait">
+        <button type="button" class="mode-btn" data-mode="livraison" aria-pressed="true">Livraison à Dakar</button>
+        <button type="button" class="mode-btn" data-mode="emporter" aria-pressed="false">À emporter (Ouest-Foire)</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="customer-name">Votre prénom (facultatif)</label>
+          <input id="customer-name" type="text" placeholder="Ex. Moussa">
+        </div>
+        <div class="field" id="neighborhood-field">
+          <label for="customer-area">Quartier / repère à Dakar (facultatif)</label>
+          <input id="customer-area" type="text" placeholder="Ex. Grand Yoff, près du rond-point">
+        </div>
+        <div class="field">
+          <label for="phone-select">Numéro WhatsApp du restaurant</label>
+          <select id="phone-select"></select>
+        </div>
+      </div>
+
+      <div class="wa-preview">
+        <div class="wa-preview-label">Aperçu du message WhatsApp</div>
+        <div id="wa-preview-text"></div>
+      </div>
+
+      <div class="modal-total-row">
+        <span>Total estimé</span>
+        <span id="modal-total" class="tabular-nums">0 FCFA</span>
+      </div>
+
+      <div class="modal-actions">
+        <a id="wa-send-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Envoyer sur WhatsApp
+        </a>
+        <div class="modal-secondary-row">
+          <button type="button" id="copy-wa-btn" class="btn btn-secondary">Copier le message</button>
+          <button type="button" id="clear-cart-btn" class="btn btn-secondary">Vider</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast cliquable -->
+  <button type="button" id="toast" class="toast" role="status" aria-live="polite"></button>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
